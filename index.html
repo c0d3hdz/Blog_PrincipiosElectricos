@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Principios Electricos: Señales Analógicas y Digitales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Blog Principios Electricos</p>
+      <h1>Señales Analógicas vs Señales Digitales</h1>
+      <p>Aprende cómo funciona la conversión entre el dominio continuo y el dominio discreto, y por qué la electrónica moderna depende de ambos mundos.</p>
+      <div class="hero-actions">
+        <button id="toggle-theme">Cambiar tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>1. ¿Qué es una señal digital?</h2>
+      <p>Una señal digital representa la variación de una magnitud física mediante valores discretos en el tiempo. En lugar de cambiar de forma fluida, la señal salta entre niveles predeterminados. En los sistemas informáticos modernos, esos niveles suelen corresponder a valores binarios: <strong>0</strong> y <strong>1</strong>.</p>
+      <div class="info-box">
+        <strong>Ejemplo:</strong> un voltaje que cambia únicamente entre 0 V y 5 V es una señal digital típica.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. ¿Qué es una señal analógica?</h2>
+      <p>Una señal analógica presenta una variación continua a lo largo del tiempo. Puede tomar infinitos valores dentro de un rango determinado y refleja fielmente las variaciones del fenómeno físico que mide.</p>
+      <div class="info-box">
+        <strong>Ejemplo:</strong> las ondas sonoras de la voz o los cambios de temperatura son señales analógicas reales.</p>
+      </div>
+    </section>
+
+    <section class="card grid-2">
+      <div>
+        <h2>3. Valores de la señal analógica</h2>
+        <p>La señal analógica puede tener un número <strong>infinito de valores continuos</strong> en amplitud y tiempo.</p>
+        <p>Por ejemplo: <em>1.5 V, 1.51 V, 1.512 V</em> y muchos más.</p>
+      </div>
+      <div>
+        <h2>3. Valores de la señal digital</h2>
+        <p>La señal digital adquiere valores <strong>discretos y finitos</strong>. Generalmente usa dos estados lógicos:</p>
+        <ul>
+          <li><strong>0</strong>: bajo (Low), a menudo 0 V.</li>
+          <li><strong>1</strong>: alto (High), a menudo 3.3 V o 5 V.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Ventajas de la señal digital</h2>
+      <ol>
+        <li><strong>Inmunidad al ruido:</strong> es menos susceptible a interferencias electromagnéticas.</li>
+        <li><strong>Facilidad de almacenamiento y procesamiento:</strong> se guarda en memorias sin pérdida y se procesa fácilmente con computadoras.</li>
+        <li><strong>Reproducción exacta:</strong> las copias son idénticas al original sin degradación.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>5. Desventajas de la señal digital</h2>
+      <ol>
+        <li><strong>Mayor consumo de ancho de banda:</strong> transmitir la misma información puede requerir más ancho de banda que una señal analógica.</li>
+        <li><strong>Pérdida por muestreo:</strong> al digitalizar se pierde información entre muestras si la frecuencia de muestreo no es adecuada.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>6. Proceso de conversión analógica a digital (ADC)</h2>
+      <p>El proceso de conversión de una señal analógica a digital consta de tres pasos fundamentales:</p>
+      <ul>
+        <li><strong>Muestreo (Sampling):</strong> se toman medidas de la amplitud en intervalos regulares.</li>
+        <li><strong>Cuantificación (Quantization):</strong> cada muestra se asigna a un valor discreto en una escala.</li>
+        <li><strong>Codificación (Encoding):</strong> los valores cuantificados se traducen a código binario.</li>
+      </ul>
+      <div class="diagram">
+        <p><strong>Visualiza:</strong> una onda senoidal original se transforma en una gráfica de barras o escalones.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. Ejemplo práctico de ADC</h2>
+      <p>Imagina que hablas por un micrófono. Las ondas de sonido generan un voltaje continuo en forma de onda. Un convertidor analógico-digital <strong>toma "fotos"</strong> del voltaje miles de veces por segundo.</p>
+      <p>Luego redondea esos valores al número más cercano y los convierte a ceros y unos, por ejemplo <code>10110</code>, que se guarda en tu computadora como un archivo <code>.wav</code> o <code>.mp3</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>8. ¿Qué es un Flash Converter?</h2>
+      <p>Un convertidor Flash usas una red divisora de voltaje con muchos comparadores. Todos leen la entrada analógica al mismo tiempo, por lo que la conversión es casi instantánea.</p>
+      <p>Es el ADC más rápido y se usa en aplicaciones de alta velocidad, como <strong>radar</strong> y <strong>telecomunicaciones</strong>.</p>
+    </section>
+
+    <section class="card">
+      <h2>9. Conversión digital a analógica (DAC)</h2>
+      <p>El Convertidor Digital-Analógico toma una palabra digital y la convierte en un voltaje continuo. Esto se logra con interruptores electrónicos y redes de resistencias, como el modelo <strong>R-2R</strong>.</p>
+      <p>Cuando reproduces música en tu teléfono, el chip DAC recibe bloques de bits y genera pequeñas variaciones de voltaje que hacen vibrar el altavoz.</p>
+    </section>
+
+    <section class="card">
+      <h2>10. Esquema de conversión DAC y comentarios finales</h2>
+      <p>Un DAC de red en escalera R-2R usa múltiples entradas digitales (bits D0 a D7) para controlar interruptores. Estos interruptores desvían corriente a través de resistencias, sumando voltajes para crear una salida analógica escalonada.</p>
+      <p>Este voltaje escalonado se filtra y se suaviza para producir una señal continua.</p>
+      <div class="final-note">
+        <p>Conclusión: la electrónica moderna procesa en digital por eficiencia, pero la interfaz con nuestros sentidos debe volver al dominio <strong>analógico</strong> porque nuestro mundo real es continuo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Blog  Principios Electricos | Señales analógicas y digitales | Ejemplo educativo por Damián Marquez Hernández</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
